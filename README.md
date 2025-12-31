@@ -36,3 +36,38 @@ This repository focuses on **data structures and algorithms that are commonly us
 - In-memory limiter works per instance
 - Distributed rate limiting requires Redis or a centralized store
 - Clock drift and token refill accuracy must be considered
+
+---
+
+## 2. LRU Cache (Least Recently Used)
+
+### Where is this used?
+- Database query caching
+- API response caching
+- Session and user profile caches
+- Offer engines & personalization systems
+
+### Why LRU?
+- Frequently accessed data stays in memory
+- Older, unused entries are evicted
+- Balances memory usage and performance
+
+### Implementation details
+- HashMap for O(1) key lookup
+- Doubly Linked List for O(1) eviction and ordering
+- Thread-safe using synchronization
+
+### Time & Space Complexity
+- get(): O(1)
+- put(): O(1)
+- Space: O(capacity)
+
+### Why not LinkedHashMap?
+- Limited control over concurrency
+- Harder to extend for metrics, TTL, or custom eviction logic
+- Production caches often need custom behavior
+
+### Production considerations
+- Needs TTL support in real systems
+- Distributed caches use Redis/Memcached
+- Cache invalidation strategy is critical
